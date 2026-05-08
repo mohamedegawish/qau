@@ -1,0 +1,31 @@
+<div class="page-header">
+    <div>
+        <h2 class="page-title"><span data-ar="تقارير الجداول" data-en="Schedule Reports"></span></h2>
+        <p class="page-description"><span data-ar="عرض وطباعة جداول المحاضرات"
+                data-en="View and print lecture schedules"></span></p>
+    </div>
+    <button class="btn btn-secondary" id="print-schedule-btn">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="6 9 6 2 18 2 18 9"></polyline>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+            <rect x="6" y="14" width="12" height="8"></rect>
+        </svg>
+        <span data-ar="طباعة الجدول" data-en="Print Schedule"></span>
+    </button>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        <div class="row mb-4">
+            <div class="col-md-6 form-group">
+                <label class="form-label"><span data-ar="نوع التقرير" data-en="Report Type"></span></label>
+                <select class="form-control" id="report-type-select">
+                    <option value="room"><span data-ar="جدول القاعات" data-en="Room Schedule"></span></option>
+                    <option value="lecturer"><span data-ar="جدول المحاضرين" data-en="Lecturer Schedule"></span></option>
+                    <option value="student"><span data-ar="جدول الطلاب" data-en="Student Schedule"></span></option>
+                </select>
+            </div>
+        </div>
+        <div id="schedule-report-view"></div>
+    </div>
+</div>

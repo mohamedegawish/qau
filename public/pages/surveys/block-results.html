@@ -1,0 +1,57 @@
+<div class="page-header">
+    <div>
+        <h2 class="page-title" data-ar="حجب النتائج" data-en="Block Results">حجب النتائج</h2>
+        <p class="page-description" data-ar="حجب النتائج للطلاب الذين لم يكملوا الاستبيانات"
+            data-en="Block results for students who did not complete surveys">حجب النتائج للطلاب الذين لم يكملوا
+            الاستبيانات</p>
+    </div>
+    <button class="btn btn-danger" id="apply-block-btn" data-bs-toggle="modal" data-bs-target="#confirmBlockModal">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="4.93" y1="4.93" x2="19.07" y2="19.07"></line>
+        </svg>
+        <span data-ar="حجب النتائج" data-en="Block Results">حجب النتائج</span>
+    </button>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        <div id="block-status"></div>
+    </div>
+</div>
+
+<!-- Confirm Block Modal -->
+<div class="modal fade" id="confirmBlockModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" data-ar="تأكيد حجب النتائج" data-en="Confirm Block Results">تأكيد حجب النتائج
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="alert alert-warning">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        class="me-2">
+                        <path
+                            d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z">
+                        </path>
+                        <line x1="12" y1="9" x2="12" y2="13"></line>
+                        <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                    </svg>
+                    <span data-ar="هذا الإجراء سيمنع الطلاب من رؤية نتائجهم."
+                        data-en="This action will prevent students from viewing their results.">هذا الإجراء سيمنع الطلاب
+                        من رؤية نتائجهم.</span>
+                </div>
+                <p data-ar="هل أنت متأكد من تطبيق الحجب؟" data-en="Are you sure you want to apply the block?">هل أنت
+                    متأكد من تطبيق الحجب؟</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" data-ar="إلغاء"
+                    data-en="Cancel">إلغاء</button>
+                <button type="button" class="btn btn-danger" data-ar="تأكيد الحجب" data-en="Confirm Block">تأكيد
+                    الحجب</button>
+            </div>
+        </div>
+    </div>
+</div>

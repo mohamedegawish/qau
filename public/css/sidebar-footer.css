@@ -1,0 +1,35 @@
+/* Sidebar Footer - Logout Button Area */
+.sidebar-footer {
+    margin-top: auto;
+    padding: 70px 20px 10px 20px;
+    /* Increased top padding to push button down to yellow marker position */
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.logout-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 8px 16px;
+    /* Reduced padding to make button smaller */
+    background-color: #ef4444;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: 500;
+    font-size: 0.9rem;
+    /* Slightly smaller font */
+    transition: all 0.3s ease;
+}
+
+.logout-btn:hover {
+    background-color: #dc2626;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(239, 68, 68, 0.3);
+}
+
+.logout-btn .nav-item-icon {
+    font-size: 1rem;
+    /* Smaller icon */
+}

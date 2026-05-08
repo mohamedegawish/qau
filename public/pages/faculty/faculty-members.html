@@ -1,0 +1,67 @@
+<div class="page-header">
+    <div>
+        <h2 class="page-title" data-ar="أعضاء هيئة التدريس" data-en="Faculty Members">أعضاء هيئة التدريس</h2>
+        <p class="page-description" data-ar="إدارة بيانات أعضاء هيئة التدريس" data-en="Manage faculty members data">
+            إدارة بيانات أعضاء هيئة التدريس</p>
+    </div>
+    <button class="btn btn-primary" id="add-faculty-btn" data-bs-toggle="modal" data-bs-target="#addFacultyModal">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+            <circle cx="8.5" cy="7" r="4"></circle>
+            <line x1="20" y1="8" x2="20" y2="14"></line>
+            <line x1="23" y1="11" x2="17" y2="11"></line>
+        </svg>
+        <span data-ar="إضافة عضو" data-en="Add Member">إضافة عضو</span>
+    </button>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        <div id="faculty-table"></div>
+    </div>
+</div>
+
+<!-- Add Faculty Modal -->
+<div class="modal fade" id="addFacultyModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" data-ar="إضافة عضو هيئة تدريس" data-en="Add Faculty Member">إضافة عضو هيئة تدريس
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="add-faculty-form">
+                    <div class="mb-3">
+                        <label class="form-label" data-ar="الاسم الكامل" data-en="Full Name">الاسم الكامل</label>
+                        <input type="text" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" data-ar="الرتبة العلمية" data-en="Academic Rank">الرتبة
+                            العلمية</label>
+                        <select class="form-control">
+                            <option data-ar="أستاذ" data-en="Professor">أستاذ</option>
+                            <option data-ar="أستاذ مشارك" data-en="Associate Professor">أستاذ مشارك</option>
+                            <option data-ar="أستاذ مساعد" data-en="Assistant Professor">أستاذ مساعد</option>
+                            <option data-ar="مدرس" data-en="Lecturer">مدرس</option>
+                            <option data-ar="معيد" data-en="Teaching Assistant">معيد</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" data-ar="البريد الإلكتروني" data-en="Email">البريد الإلكتروني</label>
+                        <input type="email" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" data-ar="التخصص" data-en="Specialization">التخصص</label>
+                        <input type="text" class="form-control" required>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" data-ar="إلغاء"
+                    data-en="Cancel">إلغاء</button>
+                <button type="button" class="btn btn-primary" data-ar="حفظ" data-en="Save">حفظ</button>
+            </div>
+        </div>
+    </div>
+</div>

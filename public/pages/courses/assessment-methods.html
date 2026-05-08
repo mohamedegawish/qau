@@ -1,0 +1,26 @@
+<div class="page-header">
+    <div>
+        <h2 class="page-title"><span data-ar="أساليب التقييم" data-en="Assessment Methods"></span></h2>
+        <p class="page-description"><span data-ar="تحديد أساليب التقييم" data-en="Define assessment methods"></span></p>
+    </div>
+    <button class="btn btn-primary" id="add-assessment-btn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+        </svg>
+        <span data-ar="إضافة أسلوب تقييم" data-en="Add Assessment Method"></span>
+    </button>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        <div class="form-group">
+            <label><span data-ar="اختر المقرر" data-en="Select Course"></span></label>
+            <select id="course-select-assessment" class="form-control" style="max-width: 400px;">
+                <option value=""><span data-ar="اختر مقرر..." data-en="Select a course..."></span></option>
+            </select>
+        </div>
+
+        <div id="assessment-table"></div>
+    </div>
+</div>

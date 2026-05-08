@@ -1,0 +1,70 @@
+<div class="page-header">
+    <div>
+        <h2 class="page-title" data-ar="تعريف المقررات باللائحة" data-en="Define Regulation Courses">تعريف المقررات
+            باللائحة</h2>
+        <p class="page-description" data-ar="ربط المقررات باللوائح الدراسية"
+            data-en="Link courses to academic regulations">ربط المقررات باللوائح الدراسية</p>
+    </div>
+    <button class="btn btn-primary" id="add-course-btn" data-bs-toggle="modal" data-bs-target="#addCourseModal">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+        </svg>
+        <span data-ar="إضافة مقرر" data-en="Add Course">إضافة مقرر</span>
+    </button>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        <div class="row mb-4">
+            <div class="col-md-6 form-group">
+                <label class="form-label" data-ar="اختر اللائحة" data-en="Select Regulation">اختر اللائحة</label>
+                <select class="form-control" id="regulation-select">
+                    <option value="" data-ar="-- اختر اللائحة --" data-en="-- Select Regulation --">-- اختر اللائحة --
+                    </option>
+                    <!-- Options will be loaded dynamically -->
+                </select>
+            </div>
+        </div>
+        <div id="courses-table"></div>
+    </div>
+</div>
+
+<!-- Add Course Modal -->
+<div class="modal fade" id="addCourseModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" data-ar="إضافة مقرر جديد" data-en="Add New Course">إضافة مقرر جديد</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="add-course-form">
+                    <div class="mb-3">
+                        <label class="form-label" data-ar="كود المقرر" data-en="Course Code">كود المقرر</label>
+                        <input type="text" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" data-ar="اسم المقرر (عربي)" data-en="Course Name (Ar)">اسم المقرر
+                            (عربي)</label>
+                        <input type="text" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" data-ar="اسم المقرر (إنجليزي)" data-en="Course Name (En)">اسم المقرر
+                            (إنجليزي)</label>
+                        <input type="text" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" data-ar="عدد الساعات" data-en="Credit Hours">عدد الساعات</label>
+                        <input type="number" class="form-control" min="1" max="10" required>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" data-ar="إلغاء"
+                    data-en="Cancel">إلغاء</button>
+                <button type="button" class="btn btn-primary" data-ar="حفظ" data-en="Save">حفظ</button>
+            </div>
+        </div>
+    </div>
+</div>

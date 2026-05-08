@@ -1,0 +1,72 @@
+<div class="page-header">
+    <div>
+        <h2 class="page-title" data-ar="استخراج بيانات الطلاب" data-en="Extract Student Data">استخراج بيانات الطلاب</h2>
+        <p class="page-description" data-ar="تصدير بيانات الطلاب لأغراض إحصائية"
+            data-en="Export student data for statistical purposes">تصدير بيانات الطلاب لأغراض إحصائية</p>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        <div class="alert alert-info">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                class="me-2">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="16" x2="12" y2="12"></line>
+                <line x1="12" y1="8" x2="12.01" y2="8"></line>
+            </svg>
+            <span data-ar="قم بتحديد الفلاتر أدناه لتصدير البيانات" data-en="Select filters below to export data">قم
+                بتحديد الفلاتر أدناه لتصدير البيانات</span>
+        </div>
+        <div class="row">
+            <div class="col-md-4 form-group">
+                <label class="form-label" data-ar="الدفعة" data-en="Batch">الدفعة</label>
+                <select class="form-control">
+                    <option data-ar="الكل" data-en="All">الكل</option>
+                    <option>2023</option>
+                    <option>2024</option>
+                </select>
+            </div>
+            <div class="col-md-4 form-group">
+                <label class="form-label" data-ar="البرنامج" data-en="Program">البرنامج</label>
+                <select class="form-control">
+                    <option data-ar="الكل" data-en="All">الكل</option>
+                    <option>CS</option>
+                    <option>IS</option>
+                </select>
+            </div>
+        </div>
+        <button class="btn btn-success" id="extract-data-btn" data-bs-toggle="modal"
+            data-bs-target="#confirmExtractModal">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            <span data-ar="تصدير البيانات" data-en="Export Data">تصدير البيانات</span>
+        </button>
+    </div>
+</div>
+
+<!-- Confirm Extract Modal -->
+<div class="modal fade" id="confirmExtractModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" data-ar="تأكيد تصدير البيانات" data-en="Confirm Data Export">تأكيد تصدير
+                    البيانات</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p data-ar="هل أنت متأكد من تصدير بيانات الطلاب وفقاً للفلاتر المحددة؟"
+                    data-en="Are you sure you want to export student data based on the selected filters?">هل أنت متأكد
+                    من تصدير بيانات الطلاب وفقاً للفلاتر المحددة؟</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" data-ar="إلغاء"
+                    data-en="Cancel">إلغاء</button>
+                <button type="button" class="btn btn-success" data-ar="تصدير" data-en="Export">تصدير</button>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,54 @@
+<div class="page-header">
+    <div>
+        <h2 class="page-title" data-ar="الخطة السنوية" data-en="Annual Plan">الخطة السنوية</h2>
+        <p class="page-description" data-ar="إدارة الخطة السنوية للقسم" data-en="Manage department annual plan">إدارة
+            الخطة السنوية للقسم</p>
+    </div>
+    <button class="btn btn-success" id="upload-plan-btn" data-bs-toggle="modal" data-bs-target="#uploadPlanModal">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="17 8 12 3 7 8"></polyline>
+            <line x1="12" y1="3" x2="12" y2="15"></line>
+        </svg>
+        <span data-ar="رفع الخطة" data-en="Upload Plan">رفع الخطة</span>
+    </button>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        <div id="plan-details"></div>
+    </div>
+</div>
+
+<!-- Upload Plan Modal -->
+<div class="modal fade" id="uploadPlanModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" data-ar="رفع الخطة السنوية" data-en="Upload Annual Plan">رفع الخطة السنوية</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="upload-plan-form">
+                    <div class="mb-3">
+                        <label class="form-label" data-ar="السنة" data-en="Year">السنة</label>
+                        <input type="number" class="form-control" value="2024" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" data-ar="ملف الخطة" data-en="Plan File">ملف الخطة</label>
+                        <input type="file" class="form-control" accept=".pdf,.doc,.docx" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" data-ar="ملاحظات" data-en="Notes">ملاحظات</label>
+                        <textarea class="form-control" rows="3"></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" data-ar="إلغاء"
+                    data-en="Cancel">إلغاء</button>
+                <button type="button" class="btn btn-success" data-ar="رفع" data-en="Upload">رفع</button>
+            </div>
+        </div>
+    </div>
+</div>

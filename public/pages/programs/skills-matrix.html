@@ -1,0 +1,83 @@
+<div class="page-header">
+    <div>
+        <h2 class="page-title" data-ar="مصفوفة المعارف والمهارات" data-en="Skills Matrix">مصفوفة المعارف والمهارات</h2>
+        <p class="page-description" data-ar="مصفوفة تربط المقررات بنواتج التعلم"
+            data-en="Matrix linking courses to learning outcomes">مصفوفة تربط المقررات بنواتج التعلم</p>
+    </div>
+    <div class="header-actions">
+        <button class="btn btn-success" id="export-excel-btn" data-bs-toggle="modal"
+            data-bs-target="#confirmExportModal">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"></path>
+            </svg>
+            <span data-ar="تصدير Excel" data-en="Export Excel">تصدير Excel</span>
+        </button>
+        <button class="btn btn-primary" id="save-matrix-btn" data-bs-toggle="modal" data-bs-target="#confirmSaveModal">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"></path>
+                <polyline points="17 21 17 13 7 13 7 21"></polyline>
+                <polyline points="7 3 7 8 15 8"></polyline>
+            </svg>
+            <span data-ar="حفظ" data-en="Save">حفظ</span>
+        </button>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        <div class="form-group">
+            <label data-ar="اختر البرنامج" data-en="Select Program">اختر البرنامج</label>
+            <select id="program-select" class="form-control" style="max-width: 400px;">
+                <option value="" data-ar="اختر برنامج..." data-en="Select a program...">اختر برنامج...</option>
+            </select>
+        </div>
+
+        <div id="matrix-container" style="display: none;">
+            <div class="matrix-wrapper">
+                <!-- Matrix will be populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Confirm Export Modal -->
+<div class="modal fade" id="confirmExportModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" data-ar="تأكيد التصدير" data-en="Confirm Export">تأكيد التصدير</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p data-ar="هل تريد تصدير المصفوفة إلى ملف Excel؟"
+                    data-en="Do you want to export the matrix to Excel file?">هل تريد تصدير المصفوفة إلى ملف Excel؟</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" data-ar="إلغاء"
+                    data-en="Cancel">إلغاء</button>
+                <button type="button" class="btn btn-success" data-ar="تصدير" data-en="Export">تصدير</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Confirm Save Modal -->
+<div class="modal fade" id="confirmSaveModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" data-ar="تأكيد الحفظ" data-en="Confirm Save">تأكيد الحفظ</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p data-ar="هل تريد حفظ التغييرات على المصفوفة؟" data-en="Do you want to save changes to the matrix?">هل
+                    تريد حفظ التغييرات على المصفوفة؟</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" data-ar="إلغاء"
+                    data-en="Cancel">إلغاء</button>
+                <button type="button" class="btn btn-primary" data-ar="حفظ" data-en="Save">حفظ</button>
+            </div>
+        </div>
+    </div>
+</div>

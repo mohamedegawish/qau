@@ -1,0 +1,71 @@
+<div class="page-header">
+    <div>
+        <h2 class="page-title" data-ar="نواتج التعليم المستهدفة" data-en="Intended Learning Outcomes">نواتج التعليم
+            المستهدفة</h2>
+        <p class="page-description" data-ar="إدارة نواتج التعليم المستهدفة (ILOs)"
+            data-en="Manage Intended Learning Outcomes (ILOs)">إدارة نواتج التعليم المستهدفة (ILOs)</p>
+    </div>
+    <button class="btn btn-primary" id="add-ilo-btn" data-bs-toggle="modal" data-bs-target="#addILOModal">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+        </svg>
+        <span data-ar="إضافة ناتج تعليمي" data-en="Add Learning Outcome">إضافة ناتج تعليمي</span>
+    </button>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        <div id="ilos-table"></div>
+    </div>
+</div>
+
+<!-- Add ILO Modal -->
+<div class="modal fade" id="addILOModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" data-ar="إضافة ناتج تعليمي مستهدف" data-en="Add Intended Learning Outcome">إضافة
+                    ناتج تعليمي مستهدف</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="add-ilo-form">
+                    <div class="mb-3">
+                        <label class="form-label" data-ar="البرنامج" data-en="Program">البرنامج</label>
+                        <select class="form-control" required>
+                            <option value="" data-ar="-- اختر البرنامج --" data-en="-- Select Program --">-- اختر
+                                البرنامج --</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" data-ar="نوع الناتج" data-en="Outcome Type">نوع الناتج</label>
+                        <select class="form-control" required>
+                            <option value="" data-ar="-- اختر النوع --" data-en="-- Select Type --">-- اختر النوع --
+                            </option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" data-ar="الرمز" data-en="Code">الرمز</label>
+                        <input type="text" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" data-ar="الوصف (عربي)" data-en="Description (Arabic)">الوصف
+                            (عربي)</label>
+                        <textarea class="form-control" rows="3" required></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" data-ar="الوصف (إنجليزي)" data-en="Description (English)">الوصف
+                            (إنجليزي)</label>
+                        <textarea class="form-control" rows="3" required></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" data-ar="إلغاء"
+                    data-en="Cancel">إلغاء</button>
+                <button type="button" class="btn btn-primary" data-ar="حفظ" data-en="Save">حفظ</button>
+            </div>
+        </div>
+    </div>
+</div>

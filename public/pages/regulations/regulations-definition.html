@@ -1,0 +1,55 @@
+<div class="page-header">
+    <div>
+        <h2 class="page-title" data-ar="تعريف اللوائح" data-en="Define Regulations">تعريف اللوائح</h2>
+        <p class="page-description" data-ar="إدارة اللوائح الدراسية" data-en="Manage academic regulations">إدارة اللوائح
+            الدراسية</p>
+    </div>
+    <button class="btn btn-primary" id="add-regulation-btn" data-bs-toggle="modal" data-bs-target="#addRegulationModal">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+        </svg>
+        <span data-ar="إضافة لائحة" data-en="Add Regulation">إضافة لائحة</span>
+    </button>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        <div id="regulations-table"></div>
+    </div>
+</div>
+
+<!-- Add Regulation Modal -->
+<div class="modal fade" id="addRegulationModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" data-ar="إضافة لائحة جديدة" data-en="Add New Regulation">إضافة لائحة جديدة</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="add-regulation-form">
+                    <div class="mb-3">
+                        <label class="form-label" data-ar="اسم اللائحة (عربي)" data-en="Regulation Name (Ar)">اسم
+                            اللائحة (عربي)</label>
+                        <input type="text" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" data-ar="اسم اللائحة (إنجليزي)" data-en="Regulation Name (En)">اسم
+                            اللائحة (إنجليزي)</label>
+                        <input type="text" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" data-ar="السنة" data-en="Year">السنة</label>
+                        <input type="number" class="form-control" min="2000" max="2099" required>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" data-ar="إلغاء"
+                    data-en="Cancel">إلغاء</button>
+                <button type="button" class="btn btn-primary" data-ar="حفظ" data-en="Save">حفظ</button>
+            </div>
+        </div>
+    </div>
+</div>

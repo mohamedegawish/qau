@@ -1,0 +1,65 @@
+<div class="page-header">
+    <div>
+        <h2 class="page-title" data-ar="تصدير الخطة والتقرير" data-en="Export Plan & Report">تصدير الخطة والتقرير</h2>
+        <p class="page-description" data-ar="تصدير التقارير السنوية بصيغ متعددة"
+            data-en="Export annual reports in multiple formats">تصدير التقارير السنوية بصيغ متعددة</p>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        <div class="row">
+            <div class="col-md-6">
+                <button class="btn btn-danger" id="export-pdf-btn" data-bs-toggle="modal"
+                    data-bs-target="#confirmExportModal">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                        <polyline points="14 2 14 8 20 8"></polyline>
+                        <line x1="16" y1="13" x2="8" y2="13"></line>
+                        <line x1="16" y1="17" x2="8" y2="17"></line>
+                        <polyline points="10 9 9 9 8 9"></polyline>
+                    </svg>
+                    <span data-ar="تصدير PDF" data-en="Export PDF">تصدير PDF</span>
+                </button>
+                <button class="btn btn-success" id="export-excel-btn" data-bs-toggle="modal"
+                    data-bs-target="#confirmExportModal">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                        <polyline points="14 2 14 8 20 8"></polyline>
+                        <line x1="8" y1="13" x2="16" y2="13"></line>
+                        <line x1="12" y1="17" x2="12" y2="13"></line>
+                    </svg>
+                    <span data-ar="تصدير Excel" data-en="Export Excel">تصدير Excel</span>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        <div id="export-preview"></div>
+    </div>
+</div>
+
+<!-- Confirm Export Modal -->
+<div class="modal fade" id="confirmExportModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" data-ar="تأكيد التصدير" data-en="Confirm Export">تأكيد التصدير</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p data-ar="هل أنت متأكد من تصدير التقرير بالصيغة المحددة؟"
+                    data-en="Are you sure you want to export the report in the selected format?">هل أنت متأكد من تصدير
+                    التقرير بالصيغة المحددة؟</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" data-ar="إلغاء"
+                    data-en="Cancel">إلغاء</button>
+                <button type="button" class="btn btn-primary" data-ar="تأكيد" data-en="Confirm">تأكيد</button>
+            </div>
+        </div>
+    </div>
+</div>

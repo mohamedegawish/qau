@@ -1,0 +1,67 @@
+<div class="page-header">
+    <div>
+        <h2 class="page-title" data-ar="إعدادات النظام" data-en="System Settings">إعدادات النظام</h2>
+        <p class="page-description" data-ar="تكوين إعدادات النظام" data-en="Configure system settings">تكوين إعدادات
+            النظام</p>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        <form id="settings-form">
+            <h3 class="section-title" data-ar="الإعدادات العامة" data-en="General Settings">الإعدادات العامة</h3>
+
+            <div class="form-group">
+                <label data-ar="اسم النظام" data-en="System Name">اسم النظام</label>
+                <input type="text" class="form-control" id="system-name" value="نظام الفارابي للجودة">
+            </div>
+
+            <div class="form-group">
+                <label data-ar="اللغة الافتراضية" data-en="Default Language">اللغة الافتراضية</label>
+                <select class="form-control" id="default-language">
+                    <option value="ar" data-ar="العربية" data-en="Arabic">العربية</option>
+                    <option value="en" data-ar="الإنجليزية" data-en="English">الإنجليزية</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label data-ar="البريد الإلكتروني للنظام" data-en="System Email">البريد الإلكتروني للنظام</label>
+                <input type="email" class="form-control" id="system-email">
+            </div>
+
+            <hr>
+
+            <h3 class="section-title" data-ar="إعدادات الأمان" data-en="Security Settings">إعدادات الأمان</h3>
+
+            <div class="form-group">
+                <div class="form-check">
+                    <input type="checkbox" class="form-check-input" id="require-2fa">
+                    <label class="form-check-label" for="require-2fa" data-ar="تفعيل المصادقة الثنائية"
+                        data-en="Enable Two-Factor Authentication">
+                        تفعيل المصادقة الثنائية
+                    </label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label data-ar="مدة الجلسة (بالدقائق)" data-en="Session Duration (minutes)">مدة الجلسة
+                    (بالدقائق)</label>
+                <input type="number" class="form-control" id="session-duration" value="30">
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"></path>
+                        <polyline points="17 21 17 13 7 13 7 21"></polyline>
+                        <polyline points="7 3 7 8 15 8"></polyline>
+                    </svg>
+                    <span data-ar="حفظ التغييرات" data-en="Save Changes">حفظ التغييرات</span>
+                </button>
+                <button type="button" class="btn btn-secondary" id="reset-btn">
+                    <span data-ar="إعادة تعيين" data-en="Reset">إعادة تعيين</span>
+                </button>
+            </div>
+        </form>
+    </div>
+</div>

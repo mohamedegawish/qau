@@ -1,0 +1,62 @@
+<div class="page-header">
+    <div>
+        <h2 class="page-title" data-ar="تقرير المقرر" data-en="Course Report">تقرير المقرر</h2>
+        <p class="page-description" data-ar="إنشاء تقرير المقرر" data-en="Generate course report">إنشاء تقرير المقرر</p>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        <div class="report-generator">
+            <div class="form-group">
+                <label data-ar="اختر المقرر" data-en="Select Course">اختر المقرر</label>
+                <select id="course-select-report" class="form-control" style="max-width: 400px;">
+                    <option value="" data-ar="اختر مقرر..." data-en="Select a course...">اختر مقرر...</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label data-ar="الفصل الدراسي" data-en="Semester">الفصل الدراسي</label>
+                <select id="semester-select" class="form-control" style="max-width: 400px;">
+                    <option value="fall" data-ar="الخريف" data-en="Fall">الخريف</option>
+                    <option value="spring" data-ar="الربيع" data-en="Spring">الربيع</option>
+                    <option value="summer" data-ar="الصيف" data-en="Summer">الصيف</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label><span data-ar="اختر المقرر" data-en="Select Course"></span></label>
+                <select id="course-select-report" class="form-control" style="max-width: 400px;">
+                    <option value=""><span data-ar="اختر مقرر..." data-en="Select a course..."></span></option>
+                </select>
+            </div>
+
+            <div id="report-content" style="display: none;">
+                <!-- Report content will be dynamically loaded here based on course -->
+                <div class="alert alert-info">
+                    <i class="fas fa-info-circle"></i>
+                    <span data-ar="جاري تحميل بيانات التقرير..." data-en="Loading report data..."></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confirm Generate Modal -->
+    <div class="modal fade" id="confirmGenerateModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" data-ar="تأكيد توليد التقرير" data-en="Confirm Report Generation"></h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <p data-ar="هل تريد توليد تقرير المقرر للفصل الدراسي المحدد؟"
+                        data-en="Do you want to generate the course report for the selected semester?"></p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" data-ar="إلغاء"
+                        data-en="Cancel">إلغاء</button>
+                    <button type="button" class="btn btn-primary" data-ar="توليد" data-en="Generate">توليد</button>
+                </div>
+            </div>
+        </div>
+    </div>

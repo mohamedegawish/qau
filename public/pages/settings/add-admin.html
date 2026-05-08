@@ -1,0 +1,83 @@
+<div class="page-header">
+    <div>
+        <h2 class="page-title" data-ar="إضافة مسؤول" data-en="Add Admin">إضافة مسؤول</h2>
+        <p class="page-description" data-ar="إضافة مستخدمين بصلاحيات إدارية"
+            data-en="Add users with administrative privileges">إضافة مستخدمين بصلاحيات إدارية</p>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        <form id="add-admin-form">
+            <div class="row">
+                <div class="col-md-6 form-group">
+                    <label class="form-label" data-ar="اسم المستخدم" data-en="Username">اسم المستخدم</label>
+                    <input type="text" class="form-control" required>
+                </div>
+                <div class="col-md-6 form-group">
+                    <label class="form-label" data-ar="البريد الإلكتروني" data-en="Email">البريد الإلكتروني</label>
+                    <input type="email" class="form-control" required>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6 form-group">
+                    <label class="form-label" data-ar="كلمة المرور" data-en="Password">كلمة المرور</label>
+                    <input type="password" class="form-control" required>
+                </div>
+                <div class="col-md-6 form-group">
+                    <label class="form-label" data-ar="تأكيد كلمة المرور" data-en="Confirm Password">تأكيد كلمة
+                        المرور</label>
+                    <input type="password" class="form-control" required>
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="form-label" data-ar="الصلاحيات" data-en="Permissions">الصلاحيات</label>
+                <div class="d-flex gap-3">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="perm-users">
+                        <label class="form-check-label" for="perm-users" data-ar="إدارة المستخدمين"
+                            data-en="Manage Users">إدارة المستخدمين</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="perm-settings">
+                        <label class="form-check-label" for="perm-settings" data-ar="إعدادات النظام"
+                            data-en="System Settings">إعدادات النظام</label>
+                    </div>
+                </div>
+            </div>
+            <button type="button" class="btn btn-primary" id="save-admin-btn" data-bs-toggle="modal"
+                data-bs-target="#confirmAdminModal">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="8.5" cy="7" r="4"></circle>
+                    <line x1="20" y1="8" x2="20" y2="14"></line>
+                    <line x1="23" y1="11" x2="17" y2="11"></line>
+                </svg>
+                <span data-ar="تأكيد المسؤول" data-en="Confirm Admin">تأكيد المسؤول</span>
+            </button>
+        </form>
+    </div>
+</div>
+
+<!-- Confirm Admin Modal -->
+<div class="modal fade" id="confirmAdminModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" data-ar="تأكيد إضافة مسؤول" data-en="Confirm Add Admin">تأكيد إضافة مسؤول</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p data-ar="هل أنت متأكد من إضافة هذا المستخدم بصلاحيات إدارية؟"
+                    data-en="Are you sure you want to add this user with administrative privileges?">هل أنت متأكد من
+                    إضافة هذا المستخدم بصلاحيات إدارية؟</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" data-ar="إلغاء"
+                    data-en="Cancel">إلغاء</button>
+                <button type="button" class="btn btn-primary" data-ar="تأكيد الإضافة" data-en="Confirm Add">تأكيد
+                    الإضافة</button>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,51 @@
+<div class="page-header">
+    <div>
+        <h2 class="page-title"><span data-ar="أرشيف تقارير المقررات" data-en="Course Reports Archive"></span></h2>
+        <p class="page-description"><span data-ar="عرض وطباعة تقارير المقررات السابقة"
+                data-en="View and print previous course reports"></span></p>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        <div class="row mb-4">
+            <div class="col-md-4">
+                <div class="form-group">
+                    <label><span data-ar="القسم العلمي" data-en="Department"></span></label>
+                    <select id="department-filter" class="form-control">
+                        <option value=""><span data-ar="الكل" data-en="All"></span></option>
+                        <option value="CS"><span data-ar="علوم الحاسب" data-en="Computer Science"></span></option>
+                        <option value="IS"><span data-ar="نظم المعلومات" data-en="Information Systems"></span></option>
+                        <option value="IT"><span data-ar="تكنولوجيا المعلومات" data-en="Information Technology"></span>
+                        </option>
+                        <option value="AI"><span data-ar="الذكاء الاصطناعي" data-en="Artificial Intelligence"></span>
+                        </option>
+                    </select>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="form-group">
+                    <label><span data-ar="العام الجامعي" data-en="Academic Year"></span></label>
+                    <select id="year-filter" class="form-control">
+                        <option value=""><span data-ar="الكل" data-en="All"></span></option>
+                        <option value="2023-2024">2023-2024</option>
+                        <option value="2022-2023">2022-2023</option>
+                    </select>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="form-group">
+                    <label><span data-ar="الفصل الدراسي" data-en="Semester"></span></label>
+                    <select id="semester-filter" class="form-control">
+                        <option value=""><span data-ar="الكل" data-en="All"></span></option>
+                        <option value="fall"><span data-ar="الخريف" data-en="Fall"></span></option>
+                        <option value="spring"><span data-ar="الربيع" data-en="Spring"></span></option>
+                        <option value="summer"><span data-ar="الصيف" data-en="Summer"></span></option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div id="reports-archive-table"></div>
+    </div>
+</div>

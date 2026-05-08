@@ -1,0 +1,61 @@
+<div class="page-header">
+    <div>
+        <h2 class="page-title" data-ar="تحديد نوع النواتج" data-en="Output Type Definition">تحديد نوع النواتج</h2>
+        <p class="page-description" data-ar="إدارة أنواع نواتج التعلم المستهدفة"
+            data-en="Manage learning outcome types">إدارة أنواع نواتج التعلم المستهدفة</p>
+    </div>
+    <button class="btn btn-primary" id="add-output-type-btn" data-bs-toggle="modal"
+        data-bs-target="#addOutputTypeModal">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+        </svg>
+        <span data-ar="إضافة نوع جديد" data-en="Add New Type">إضافة نوع جديد</span>
+    </button>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        <div id="output-types-table"></div>
+    </div>
+</div>
+
+<!-- Add Output Type Modal -->
+<div class="modal fade" id="addOutputTypeModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" data-ar="إضافة نوع ناتج تعليمي" data-en="Add Learning Outcome Type">إضافة نوع
+                    ناتج تعليمي</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="add-output-type-form">
+                    <div class="mb-3">
+                        <label class="form-label" data-ar="اسم النوع (عربي)" data-en="Type Name (Arabic)">اسم النوع
+                            (عربي)</label>
+                        <input type="text" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" data-ar="اسم النوع (إنجليزي)" data-en="Type Name (English)">اسم النوع
+                            (إنجليزي)</label>
+                        <input type="text" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" data-ar="الرمز" data-en="Code">الرمز</label>
+                        <input type="text" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" data-ar="الوصف" data-en="Description">الوصف</label>
+                        <textarea class="form-control" rows="3"></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" data-ar="إلغاء"
+                    data-en="Cancel">إلغاء</button>
+                <button type="button" class="btn btn-primary" data-ar="حفظ" data-en="Save">حفظ</button>
+            </div>
+        </div>
+    </div>
+</div>

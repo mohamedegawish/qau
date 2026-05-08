@@ -1,0 +1,64 @@
+<div class="page-header">
+    <div>
+        <h2 class="page-title" data-ar="تعريف البرامج" data-en="Program Definition">تعريف البرامج</h2>
+        <p class="page-description" data-ar="إدارة البرامج الأكاديمية" data-en="Manage academic programs">إدارة البرامج
+            الأكاديمية</p>
+    </div>
+    <button class="btn btn-primary" id="add-program-btn" data-bs-toggle="modal" data-bs-target="#addProgramModal">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+        </svg>
+        <span data-ar="إضافة برنامج جديد" data-en="Add New Program">إضافة برنامج جديد</span>
+    </button>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        <div id="programs-table"></div>
+    </div>
+</div>
+
+<!-- Add Program Modal -->
+<div class="modal fade" id="addProgramModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" data-ar="إضافة برنامج أكاديمي جديد" data-en="Add New Academic Program">إضافة
+                    برنامج أكاديمي جديد</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="add-program-form">
+                    <div class="mb-3">
+                        <label class="form-label" data-ar="اسم البرنامج (عربي)" data-en="Program Name (Arabic)">اسم
+                            البرنامج (عربي)</label>
+                        <input type="text" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" data-ar="اسم البرنامج (إنجليزي)" data-en="Program Name (English)">اسم
+                            البرنامج (إنجليزي)</label>
+                        <input type="text" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" data-ar="رمز البرنامج" data-en="Program Code">رمز البرنامج</label>
+                        <input type="text" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" data-ar="نوع البرنامج" data-en="Program Type">نوع البرنامج</label>
+                        <select class="form-control">
+                            <option data-ar="بكالوريوس" data-en="Bachelor">بكالوريوس</option>
+                            <option data-ar="ماجستير" data-en="Master">ماجستير</option>
+                            <option data-ar="دكتوراه" data-en="PhD">دكتوراه</option>
+                        </select>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" data-ar="إلغاء"
+                    data-en="Cancel">إلغاء</button>
+                <button type="button" class="btn btn-primary" data-ar="حفظ" data-en="Save">حفظ</button>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,51 @@
+<div class="page-header">
+    <div>
+        <h2 class="page-title"><span data-ar="توصيف المقرر" data-en="Course Description"></span></h2>
+        <p class="page-description"><span data-ar="توصيف شامل للمقرر الدراسي"
+                data-en="Comprehensive course description"></span></p>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        <div class="form-group">
+            <label><span data-ar="اختر المقرر" data-en="Select Course"></span></label>
+            <select id="course-select" class="form-control" style="max-width: 400px;">
+                <option value=""><span data-ar="اختر مقرر..." data-en="Select a course..."></span></option>
+            </select>
+        </div>
+
+        <form id="course-desc-form" style="display: none;">
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label><span data-ar="الكود" data-en="Code"></span></label>
+                        <input type="text" class="form-control" name="code" readonly>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label><span data-ar="الاسم" data-en="Title"></span></label>
+                        <input type="text" class="form-control" name="title" readonly>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label><span data-ar="الهدف العام للمقرر" data-en="General Course Goal"></span></label>
+                <textarea class="form-control" name="goal" rows="3"></textarea>
+            </div>
+
+            <div class="form-actions">
+                <button type="button" class="btn btn-primary" id="save-desc-btn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"></path>
+                        <polyline points="17 21 17 13 7 13 7 21"></polyline>
+                        <polyline points="7 3 7 8 15 8"></polyline>
+                    </svg>
+                    <span data-ar="حفظ التوصيف" data-en="Save Description"></span>
+                </button>
+            </div>
+        </form>
+    </div>
+</div>

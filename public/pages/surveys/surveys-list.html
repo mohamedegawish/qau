@@ -1,0 +1,63 @@
+<div class="page-header">
+    <div>
+        <h2 class="page-title" data-ar="قائمة الاستبيانات" data-en="Surveys List">قائمة الاستبيانات</h2>
+        <p class="page-description" data-ar="عرض وإدارة جميع الاستبيانات" data-en="View and manage all surveys">عرض
+            وإدارة جميع الاستبيانات</p>
+    </div>
+    <button class="btn btn-primary" id="create-survey-btn" data-bs-toggle="modal" data-bs-target="#createSurveyModal">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+        </svg>
+        <span data-ar="إنشاء استبيان" data-en="Create Survey">إنشاء استبيان</span>
+    </button>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        <div id="surveys-table"></div>
+    </div>
+</div>
+
+<!-- Create Survey Modal -->
+<div class="modal fade" id="createSurveyModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" data-ar="إنشاء استبيان جديد" data-en="Create New Survey">إنشاء استبيان جديد</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="create-survey-form">
+                    <div class="mb-3">
+                        <label class="form-label" data-ar="عنوان الاستبيان" data-en="Survey Title">عنوان
+                            الاستبيان</label>
+                        <input type="text" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" data-ar="تاريخ البدء" data-en="Start Date">تاريخ البدء</label>
+                        <input type="date" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" data-ar="تاريخ الانتهاء" data-en="End Date">تاريخ الانتهاء</label>
+                        <input type="date" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" data-ar="الجمهور المستهدف" data-en="Target Audience">الجمهور
+                            المستهدف</label>
+                        <select class="form-control">
+                            <option data-ar="الطلاب" data-en="Students">الطلاب</option>
+                            <option data-ar="أعضاء هيئة التدريس" data-en="Faculty Members">أعضاء هيئة التدريس</option>
+                            <option data-ar="الإداريين" data-en="Staff">الإداريين</option>
+                        </select>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" data-ar="إلغاء"
+                    data-en="Cancel">إلغاء</button>
+                <button type="button" class="btn btn-primary" data-ar="إنشاء" data-en="Create">إنشاء</button>
+            </div>
+        </div>
+    </div>
+</div>

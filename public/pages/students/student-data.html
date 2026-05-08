@@ -1,0 +1,105 @@
+<div class="page-header">
+    <div>
+        <h2 class="page-title" data-ar="بيانات الطلاب" data-en="Student Data">بيانات الطلاب</h2>
+        <p class="page-description" data-ar="إدارة سجلات الطلاب الأكاديمية" data-en="Manage student academic records">
+            إدارة سجلات الطلاب الأكاديمية</p>
+    </div>
+    <div class="d-flex gap-2">
+        <button class="btn btn-success" id="import-students-btn" data-bs-toggle="modal"
+            data-bs-target="#importStudentsModal">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            <span data-ar="استيراد ملف" data-en="Import File">استيراد ملف</span>
+        </button>
+        <button class="btn btn-primary" id="add-student-btn" data-bs-toggle="modal" data-bs-target="#addStudentModal">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+            <span data-ar="إضافة طالب" data-en="Add Student">إضافة طالب</span>
+        </button>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        <div id="students-table"></div>
+    </div>
+</div>
+
+<!-- Import Students Modal -->
+<div class="modal fade" id="importStudentsModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" data-ar="استيراد بيانات الطلاب" data-en="Import Student Data">استيراد بيانات
+                    الطلاب</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="import-students-form">
+                    <div class="mb-3">
+                        <label class="form-label" data-ar="ملف البيانات (Excel/CSV)" data-en="Data File (Excel/CSV)">ملف
+                            البيانات (Excel/CSV)</label>
+                        <input type="file" class="form-control" accept=".xlsx,.csv" required>
+                    </div>
+                    <div class="alert alert-info">
+                        <small data-ar="تأكد من مطابقة الملف للقالب المعتمد"
+                            data-en="Ensure the file matches the approved template">تأكد من مطابقة الملف للقالب
+                            المعتمد</small>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" data-ar="إلغاء"
+                    data-en="Cancel">إلغاء</button>
+                <button type="button" class="btn btn-success" data-ar="استيراد" data-en="Import">استيراد</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Add Student Modal -->
+<div class="modal fade" id="addStudentModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" data-ar="إضافة طالب جديد" data-en="Add New Student">إضافة طالب جديد</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="add-student-form">
+                    <div class="mb-3">
+                        <label class="form-label" data-ar="الاسم الكامل" data-en="Full Name">الاسم الكامل</label>
+                        <input type="text" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" data-ar="الرقم الجامعي" data-en="Student ID">الرقم الجامعي</label>
+                        <input type="text" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" data-ar="البريد الإلكتروني" data-en="Email">البريد الإلكتروني</label>
+                        <input type="email" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" data-ar="المستوى" data-en="Level">المستوى</label>
+                        <select class="form-control">
+                            <option>Level 1</option>
+                            <option>Level 2</option>
+                            <option>Level 3</option>
+                            <option>Level 4</option>
+                        </select>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" data-ar="إلغاء"
+                    data-en="Cancel">إلغاء</button>
+                <button type="button" class="btn btn-primary" data-ar="حفظ" data-en="Save">حفظ</button>
+            </div>
+        </div>
+    </div>
+</div>

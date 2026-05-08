@@ -1,0 +1,33 @@
+<div class="page-header">
+    <div>
+        <h2 class="page-title"><span data-ar="استراتيجيات التدريس" data-en="Teaching Strategies"></span></h2>
+        <p class="page-description"><span data-ar="تحديد استراتيجيات التدريس"
+                data-en="Define teaching strategies"></span></p>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        <div class="form-group">
+            <label><span data-ar="اختر المقرر" data-en="Select Course"></span></label>
+            <select id="course-select-strategies" class="form-control" style="max-width: 400px;">
+                <option value=""><span data-ar="اختر مقرر..." data-en="Select a course..."></span></option>
+            </select>
+        </div>
+
+        <div id="strategies-container" style="display: none;">
+            <div class="strategies-grid" id="strategies-checkboxes">
+                <!-- Checkboxes will be populated by JS -->
+            </div>
+
+            <button class="btn btn-primary mt-4" id="save-strategies-btn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"></path>
+                    <polyline points="17 21 17 13 7 13 7 21"></polyline>
+                    <polyline points="7 3 7 8 15 8"></polyline>
+                </svg>
+                <span data-ar="حفظ الاستراتيجيات" data-en="Save Strategies"></span>
+            </button>
+        </div>
+    </div>
+</div>

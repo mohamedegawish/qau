@@ -1,0 +1,613 @@
+openapi: 3.0.3
+info:
+  title: Program Specification System API (QS)
+  description: API documentation for the Quality and Standards (QS) Program Specification System (Form 13).
+  version: 1.0.0
+servers:
+  - url: http://localhost:8000/api/v1
+    description: Local Development Server
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: Sanctum
+
+  schemas:
+    User:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        email:
+          type: string
+        department_id:
+          type: integer
+          nullable: true
+        created_at:
+          type: string
+          format: date-time
+    
+    AcademicProgram:
+      type: object
+      properties:
+        id:
+          type: integer
+        department_id:
+          type: integer
+        name:
+          type: object
+          properties:
+            ar:
+              type: string
+            en:
+              type: string
+        degree:
+          type: string
+        total_credits:
+          type: integer
+    
+    Course:
+      type: object
+      properties:
+        id:
+          type: integer
+        code:
+          type: string
+        name:
+          type: object
+          properties:
+            ar:
+              type: string
+            en:
+              type: string
+
+    ProgramSpecification:
+      type: object
+      properties:
+        id:
+          type: integer
+        academic_program:
+          $ref: '#/components/schemas/AcademicProgram'
+        basic_information:
+          type: object
+          properties:
+            program_title:
+              type: object
+            program_type:
+              type: object
+            coordinator_name:
+              type: object
+            approval_date:
+              type: string
+              format: date
+        specialized_information:
+          type: object
+          properties:
+            1_general_objectives:
+              type: object
+            2_learning_outcomes:
+              type: object
+              properties:
+                knowledge_understanding:
+                  type: array
+                  items:
+                    type: object
+                intellectual_skills:
+                  type: array
+                  items:
+                    type: object
+                professional_skills:
+                  type: array
+                  items:
+                    type: object
+                general_skills:
+                  type: array
+                  items:
+                    type: object
+            3_academic_standards:
+              type: object
+            3_reference_points:
+              type: object
+            4_program_structure:
+              type: object
+            4_courses_distribution:
+              type: object
+            5_program_levels:
+              type: array
+              items:
+                type: object
+            6_program_courses:
+              type: array
+              items:
+                type: object
+            8_admission_requirements:
+              type: object
+            9_completion_rules:
+              type: object
+            10_student_assessment_methods:
+              type: object
+            11_program_evaluation_summary:
+              type: object
+
+security:
+  - bearerAuth: []
+
+paths:
+  /user:
+    get:
+      summary: Get Authenticated User
+      tags:
+        - Auth
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+
+  # Super Admin Routes
+  /super-admin/assign-department-head:
+    post:
+      summary: Assign Department Head
+      tags:
+        - Super Admin
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - user_id
+                - department_id
+              properties:
+                user_id:
+                  type: integer
+                department_id:
+                  type: integer
+      responses:
+        '200':
+          description: Successfully assigned
+
+  /super-admin/academic-programs:
+    post:
+      summary: Create Academic Program
+      tags:
+        - Super Admin - Academic Programs
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - department_id
+                - name
+                - degree
+                - total_credits
+              properties:
+                department_id:
+                  type: integer
+                name:
+                  type: object
+                  properties:
+                    ar:
+                      type: string
+                    en:
+                      type: string
+                degree:
+                  type: string
+                total_credits:
+                  type: integer
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AcademicProgram'
+
+  /super-admin/academic-programs/{id}:
+    put:
+      summary: Update Academic Program
+      tags:
+        - Super Admin - Academic Programs
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: object
+                  properties:
+                    ar:
+                      type: string
+                    en:
+                      type: string
+                degree:
+                  type: string
+                total_credits:
+                  type: integer
+      responses:
+        '200':
+          description: Updated
+    delete:
+      summary: Delete Academic Program
+      tags:
+        - Super Admin - Academic Programs
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        '204':
+          description: Deleted
+
+  /super-admin/courses:
+    post:
+      summary: Create Course
+      tags:
+        - Super Admin - Courses
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - code
+                - name
+              properties:
+                code:
+                  type: string
+                name:
+                  type: object
+                  properties:
+                    ar:
+                      type: string
+                    en:
+                      type: string
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Course'
+
+  /super-admin/courses/{id}:
+    put:
+      summary: Update Course
+      tags:
+        - Super Admin - Courses
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                code:
+                  type: string
+                name:
+                  type: object
+                  properties:
+                    ar:
+                      type: string
+                    en:
+                      type: string
+      responses:
+        '200':
+          description: Updated
+    delete:
+      summary: Delete Course
+      tags:
+        - Super Admin - Courses
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        '204':
+          description: Deleted
+
+  # Department Head Routes
+  /department-head/program-specifications:
+    post:
+      summary: Create Program Specification (Form 13)
+      tags:
+        - Department Head - Form 13
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - academic_program_id
+                - program_title
+                - program_type
+              properties:
+                academic_program_id:
+                  type: integer
+                program_title:
+                  type: object
+                  properties:
+                    ar:
+                      type: string
+                program_type:
+                  type: object
+                  properties:
+                    ar:
+                      type: string
+                coordinator_name:
+                  type: object
+                  properties:
+                    ar:
+                      type: string
+                approval_date:
+                  type: string
+                  format: date
+                general_objectives:
+                  type: object
+                  properties:
+                    ar:
+                      type: array
+                      items:
+                        type: string
+                learning_outcomes:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      type:
+                        type: string
+                        enum: [knowledge_understanding, intellectual_skills, professional_skills, general_skills]
+                      code:
+                        type: string
+                      description:
+                        type: object
+                        properties:
+                          ar:
+                            type: string
+                academic_standards:
+                  type: object
+                program_structure:
+                  type: object
+                courses_distribution:
+                  type: object
+                admission_requirements:
+                  type: object
+                completion_rules:
+                  type: object
+                student_assessment_methods:
+                  type: object
+                program_evaluation_summary:
+                  type: object
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProgramSpecification'
+
+  /department-head/program-specifications/{id}:
+    put:
+      summary: Update Program Specification (Form 13)
+      tags:
+        - Department Head - Form 13
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                # Same properties as POST
+                program_title:
+                  type: object
+      responses:
+        '200':
+          description: Updated
+    delete:
+      summary: Delete Program Specification
+      tags:
+        - Department Head - Form 13
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        '204':
+          description: Deleted
+
+  /department-head/program-courses:
+    post:
+      summary: Assign Course to Program Specification
+      tags:
+        - Department Head - Program Courses
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - program_specification_id
+                - course_id
+                - course_type_id
+                - hours_theory
+                - hours_practical
+                - hours_exercise
+                - total_credits
+              properties:
+                program_specification_id:
+                  type: integer
+                course_id:
+                  type: integer
+                course_type_id:
+                  type: integer
+                program_level_id:
+                  type: integer
+                semester:
+                  type: integer
+                hours_theory:
+                  type: integer
+                hours_practical:
+                  type: integer
+                hours_exercise:
+                  type: integer
+                total_credits:
+                  type: integer
+      responses:
+        '201':
+          description: Created
+
+  /department-head/program-courses/{id}:
+    delete:
+      summary: Remove Course from Program
+      tags:
+        - Department Head - Program Courses
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        '204':
+          description: Deleted
+
+  # Shared / Doctor Routes (Read Only)
+  /academic-programs:
+    get:
+      summary: List all Academic Programs
+      tags:
+        - Shared / Read Only
+      responses:
+        '200':
+          description: List of programs
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/AcademicProgram'
+
+  /academic-programs/{id}:
+    get:
+      summary: Get Academic Program Details
+      tags:
+        - Shared / Read Only
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Program details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AcademicProgram'
+
+  /program-specifications:
+    get:
+      summary: List all Program Specifications
+      tags:
+        - Shared / Read Only
+      responses:
+        '200':
+          description: List of specifications
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ProgramSpecification'
+
+  /program-specifications/{id}:
+    get:
+      summary: Get Full Program Specification (Form 13)
+      tags:
+        - Shared / Read Only
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Full Form 13 details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProgramSpecification'
+
+  /courses:
+    get:
+      summary: List all Courses
+      tags:
+        - Shared / Read Only
+      responses:
+        '200':
+          description: List of courses
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Course'
+
+  /courses/{id}:
+    get:
+      summary: Get Course Details
+      tags:
+        - Shared / Read Only
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Course details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Course'

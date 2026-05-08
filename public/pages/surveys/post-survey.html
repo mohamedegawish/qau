@@ -1,0 +1,51 @@
+<div class="page-header">
+    <div>
+        <h2 class="page-title" data-ar="نشر استبيان" data-en="Post Survey">نشر استبيان</h2>
+        <p class="page-description" data-ar="إنشاء ونشر استبيان جديد" data-en="Create and post new survey">إنشاء ونشر
+            استبيان جديد</p>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        <form id="survey-form">
+            <div class="form-group">
+                <label data-ar="عنوان الاستبيان" data-en="Survey Title">عنوان الاستبيان</label>
+                <input type="text" class="form-control" id="survey-title" required>
+            </div>
+
+            <div class="form-group">
+                <label data-ar="الوصف" data-en="Description">الوصف</label>
+                <textarea class="form-control" id="survey-description" rows="3"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label data-ar="الفئة المستهدفة" data-en="Target Audience">الفئة المستهدفة</label>
+                <select class="form-control" id="target-audience">
+                    <option value="students" data-ar="الطلاب" data-en="Students">الطلاب</option>
+                    <option value="faculty" data-ar="أعضاء هيئة التدريس" data-en="Faculty">أعضاء هيئة التدريس</option>
+                    <option value="staff" data-ar="الموظفون" data-en="Staff">الموظفون</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label data-ar="تاريخ الانتهاء" data-en="End Date">تاريخ الانتهاء</label>
+                <input type="date" class="form-control" id="end-date" required>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"></path>
+                        <polyline points="17 21 17 13 7 13 7 21"></polyline>
+                        <polyline points="7 3 7 8 15 8"></polyline>
+                    </svg>
+                    <span data-ar="نشر الاستبيان" data-en="Publish Survey">نشر الاستبيان</span>
+                </button>
+                <button type="button" class="btn btn-secondary" id="cancel-btn">
+                    <span data-ar="إلغاء" data-en="Cancel">إلغاء</span>
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
